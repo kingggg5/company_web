@@ -1,0 +1,54 @@
+<div class="custom-dialog">
+  <h2 mat-dialog-title>{{ title }}</h2>
+  <div class="dialog-divider"></div>
+  
+  <mat-dialog-content>
+    <div class="form-container">
+      
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Name</mat-label> 
+        <input matInput [(ngModel)]="data.name" required>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Name (Thai)</mat-label>
+        <input matInput [(ngModel)]="data.nameThai">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Name (Chinese)</mat-label>
+        <input matInput [(ngModel)]="data.nameChinese">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="custom-field">
+        <mat-label>Name (Vietnamese)</mat-label>
+        <input matInput [(ngModel)]="data.nameVietnam">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="custom-field dropdown-field">
+        <mat-label>Section</mat-label>
+        <mat-select [(ngModel)]="data.section">
+          <mat-option *ngFor="let s of sections" [value]="s">{{ s }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div class="salary-group">
+        <label class="salary-label">Salary Type <span class="required-star">*</span></label>
+        <mat-radio-group [(ngModel)]="data.salaryType" class="custom-radio-group">
+          <mat-radio-button value="Normal" class="radio-item" [class.checked]="data.salaryType === 'Normal'">Normal</mat-radio-button>
+          <mat-radio-button value="Special" class="radio-item" [class.checked]="data.salaryType === 'Special'">Commission</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+    </div>
+  </mat-dialog-content>
+
+  <div class="dialog-divider"></div>
+  <mat-dialog-actions align="center" class="custom-actions">
+    <button mat-stroked-button class="btn-cancel" mat-dialog-close>Cancel</button>
+    
+    <button mat-flat-button color="primary" class="btn-create" (click)="onSave()" [disabled]="!data.name">
+      <mat-icon>{{ submitIcon }}</mat-icon> {{ submitLabel }}
+    </button>
+  </mat-dialog-actions>
+</div>

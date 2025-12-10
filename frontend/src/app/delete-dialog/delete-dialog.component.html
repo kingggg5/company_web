@@ -1,0 +1,33 @@
+<div class="delete-dialog-container">
+  
+  <button mat-icon-button class="close-icon" mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div class="content-wrapper">
+    <div class="header-group">
+      <div class="warning-icon-bg">
+        <mat-icon>priority_high</mat-icon> </div>
+      <h2 mat-dialog-title>{{ data.title }}</h2>
+    </div>
+
+    <mat-dialog-content>
+      <p>
+        {{ data.message }} 
+        <span *ngIf="data.subItemsCount && data.subItemsCount > 0">
+          (and {{ data.subItemsCount }} sub-items)?
+        </span>
+        <span *ngIf="!data.subItemsCount || data.subItemsCount === 0">?</span>
+      </p>
+      <p class="sub-text">All related items will be removed permanently.</p>
+    </mat-dialog-content>
+
+    <div class="dialog-divider"></div>
+
+    <mat-dialog-actions align="center" class="actions">
+      <button mat-button class="btn-no" mat-dialog-close>No</button>
+      <button mat-flat-button class="btn-yes" [mat-dialog-close]="true">Yes</button>
+    </mat-dialog-actions>
+  </div>
+
+</div>

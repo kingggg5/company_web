@@ -1,0 +1,5 @@
+/* You can add global styles to this file, and also import other style files */
+.mat-dialog-container {
+  padding: 0 !important; // ลบ default padding ของ dialog container
+  overflow: visible !important; // แก้ปัญหาเงาหรือขอบที่อาจถูกตัด
+}

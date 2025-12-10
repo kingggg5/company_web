@@ -1,0 +1,114 @@
+@use 'sass:color';
+$primary-pink: #e91e63;
+$warning-red: #d32f2f;
+$warning-bg: #fdecea;
+$text-dark: #4a142f;
+$text-gray: #555;
+
+.delete-dialog-container {
+  position: relative;
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+
+  .close-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #999;
+    &:hover { color: #333; }
+  }
+
+  .content-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .warning-icon-bg {
+      width: 40px;
+      height: 40px;
+      background-color: $warning-bg; 
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid #f5c6cb;
+
+      mat-icon {
+        color: $warning-red;
+        font-size: 24px;
+        width: 24px;
+        height: 24px;
+        font-weight: bold; 
+      }
+    }
+
+    h2 {
+      margin: 0;
+      color: $text-dark;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+  }
+
+  mat-dialog-content {
+    margin: 0;
+    padding: 0;
+    
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .sub-text {
+      margin-top: 5px;
+      color: $text-gray;
+      font-size: 13px;
+    }
+  }
+
+  .dialog-divider {
+    height: 1px;
+    background-color: #e0e0e0;
+    margin-top: 10px;
+    margin-bottom: 5px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+    button {
+      height: 40px;
+      border-radius: 50px; 
+      min-width: 120px;
+      font-weight: 500;
+    }
+
+    .btn-no {
+      border: 1px solid $primary-pink;
+      color: $primary-pink;
+      background-color: white;
+    }
+
+    .btn-yes {
+      background-color: $primary-pink;
+      color: white;
+      &:hover { 
+        background-color: color.adjust($primary-pink, $lightness: -5%); 
+      }
+    }
+}
+}

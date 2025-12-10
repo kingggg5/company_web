@@ -1,0 +1,76 @@
+<div class="navbar">
+  <div class="nav-left">
+    <mat-icon>menu</mat-icon>
+  </div>
+</div>
+
+<div class="main-layout" cdkDropListGroup>
+  
+  <div class="chart-area">
+    
+    <div class="level-container" *ngFor="let level of levels; let i = index; trackBy: trackByFn">
+      <div class="level-header-bar">
+        <span class="level-title">Level {{ i + 1 }}</span>
+        <button mat-icon-button class="level-close-btn" (click)="deleteLevel(i)">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="drop-zone" cdkDropList [cdkDropListData]="level.nodes" (cdkDropListDropped)="drop($event, i)" [id]="'level-'+i">
+        
+        <div class="org-node" *ngFor="let node of level.nodes" cdkDrag>
+          <button class="node-close-btn" (click)="deleteNode(node, i); $event.stopPropagation()">
+            <mat-icon>close</mat-icon>
+          </button>
+
+          <div class="node-content" (click)="changeParent(node, i)">
+            <div class="node-parent" *ngIf="node.parentId">
+              Based on: {{ getParentName(node.parentId, i) }}
+            </div>
+
+            <div class="node-title">{{ node.data.name }}</div>
+            
+            <div class="node-badge" *ngIf="node.data.section" [ngStyle]="{'background-color': getBadgeColor(node.data.section)}">
+              {{ node.data.section }}
+            </div>
+          </div>
+          
+          <div class="node-bar" [ngStyle]="{'background-color': getNodeColor(i)}"></div>
+        </div>
+
+        <div class="empty-placeholder" *ngIf="level.nodes.length === 0">
+          ลากรายการมาวางที่นี่
+        </div>
+      </div>
+    </div>
+
+    <div class="floating-actions">
+      <button class="fab-add" (click)="addLevel()">
+        <mat-icon>add</mat-icon>
+      </button>
+      <button class="btn-save-all" (click)="saveAll()">Save all</button>
+    </div>
+
+  </div>
+
+  <div class="sidebar-panel">
+    <div class="sidebar-card">
+      <div class="sidebar-header">
+        <h3>Positions</h3>
+        <button class="btn-add-pos" (click)="createPosition()">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      
+      <div class="positions-list" cdkDropList [cdkDropListData]="positions">
+        <div class="pos-item" *ngFor="let p of positions" cdkDrag [cdkDragData]="p" (click)="editPosition(p)">
+          <span class="pos-text">{{ p.name }}</span>
+          <button class="pos-del-btn" (click)="deletePositionMaster(p); $event.stopPropagation()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

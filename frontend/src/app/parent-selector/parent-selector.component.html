@@ -1,0 +1,51 @@
+<div class="custom-dialog">
+  
+  <div class="dialog-header">
+    <h2 mat-dialog-title>Select Parent for "{{ data.childName || 'Unknown' }}"</h2>
+    <button mat-icon-button mat-dialog-close class="close-btn">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <p class="subtitle">Please select a parent node from Level {{ data.level || '...' }}</p>
+
+  <mat-dialog-content>
+    <mat-selection-list #parentsList [multiple]="false" class="custom-list">
+      <mat-list-option *ngFor="let p of data.parents" [value]="p" class="custom-option">
+        <div class="option-content">
+          <mat-icon class="node-icon">account_tree</mat-icon>
+          <div class="text-info">
+            <span class="name">{{ p.data.name }}</span>
+          </div>
+        </div>
+      </mat-list-option>
+    </mat-selection-list>
+
+    <div class="section-divider"></div>
+
+    <div class="permissions-section">
+      <h3>Permissions</h3>
+      <div class="checkbox-grid">
+        <div class="col">
+          <mat-checkbox [(ngModel)]="permissions.approveLeave" color="primary">Approve Leave</mat-checkbox>
+          <mat-checkbox [(ngModel)]="permissions.approveExpense" color="primary">Approve Expense</mat-checkbox>
+        </div>
+        <div class="col">
+          <mat-checkbox [(ngModel)]="permissions.viewLeave" color="primary">View Leave</mat-checkbox>
+          <mat-checkbox [(ngModel)]="permissions.viewExpense" color="primary">View Expense</mat-checkbox>
+        </div>
+      </div>
+    </div>
+
+  </mat-dialog-content>
+
+  <div class="dialog-divider-bottom"></div>
+
+  <mat-dialog-actions align="center" class="custom-actions">
+    <button mat-stroked-button class="btn-cancel" mat-dialog-close>Cancel</button>
+    <button mat-flat-button class="btn-confirm" (click)="confirm(parentsList)" [disabled]="parentsList.selectedOptions.selected.length === 0">
+      Confirm
+    </button>
+  </mat-dialog-actions>
+
+</div>
